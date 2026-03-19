@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  CHEF_DEPARTEMENT
+  ENSEIGNANT
+  ETUDIANT
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  password     String
+  role         Role      @default(ETUDIANT)
+  nom          String
+  prenom       String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  enseignant   Enseignant?
+  etudiant     Etudiant?
+}
+
+model College {
+  id           String        @id @default(cuid())
+  nom          String
+  siteInternet String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  departements Departement[]
+  etudiants    Etudiant[]
+}
+
+model Departement {
+  id            String       @id @default(cuid())
+  nom           String
+  code          String       @unique
+  college       College      @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  collegeId     String
+  responsable   Enseignant?  @relation("ResponsableDept", fields: [responsableId], references: [id])
+  responsableId String?      @unique
+  enseignants   Enseignant[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model Enseignant {
+  id                String       @id @default(cuid())
+  matricule         String       @unique
+  nom               String
+  prenom            String
+  tel               String?
+  mail              String       @unique
+  datePriseFunction DateTime
+  indice            Int
+  grade             String?
+  departement       Departement  @relation(fields: [departementId], references: [id], onDelete: Cascade)
+  departementId     String
+  matiere           Matiere?     @relation(fields: [matiereId], references: [id])
+  matiereId         String?
+  responsableDe     Departement? @relation("ResponsableDept")
+  user              User?        @relation(fields: [userId], references: [id])
+  userId            String?      @unique
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Salle {
+  id        String    @id @default(cuid())
+  nom       String
+  capacite  Int
+  matieres  Matiere[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Matiere {
+  id          String       @id @default(cuid())
+  nom         String
+  code        String?
+  coefficient Float        @default(1)
+  salle       Salle?       @relation(fields: [salleId], references: [id])
+  salleId     String?
+  enseignants Enseignant[]
+  notes       Note[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Etudiant {
+  id          String   @id @default(cuid())
+  matricule   String   @unique
+  nom         String
+  prenom      String
+  tel         String?
+  mail        String   @unique
+  dateNaissance DateTime?
+  anneeEntree Int
+  statut      String   @default("actif")
+  college     College  @relation(fields: [collegeId], references: [id], onDelete: Cascade)
+  collegeId   String
+  notes       Note[]
+  user        User?    @relation(fields: [userId], references: [id])
+  userId      String?  @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Note {
+  id         String   @id @default(cuid())
+  valeur     Float
+  etudiant   Etudiant @relation(fields: [etudiantId], references: [id], onDelete: Cascade)
+  etudiantId String
+  matiere    Matiere  @relation(fields: [matiereId], references: [id], onDelete: Cascade)
+  matiereId  String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([etudiantId, matiereId])
+}

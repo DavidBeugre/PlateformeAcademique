@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 22% 9%;
+    --foreground: 210 20% 95%;
+    --card: 222 22% 12%;
+    --card-foreground: 210 20% 95%;
+    --popover: 222 22% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 38 85% 60%;
+    --primary-foreground: 222 22% 9%;
+    --secondary: 222 18% 18%;
+    --secondary-foreground: 210 15% 80%;
+    --muted: 222 18% 16%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 38 85% 60%;
+    --accent-foreground: 222 22% 9%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 18% 20%;
+    --input: 222 18% 20%;
+    --ring: 38 85% 60%;
+    --radius: 0.6rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+}
+
+/* Fonts */
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+.font-display {
+  font-family: 'Instrument Serif', serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 999px; }
+
+/* Animations */
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* Grid bg pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effect */
+.glow-amber {
+  box-shadow: 0 0 40px hsl(38 85% 60% / 0.12);
+}
+
+/* Role badge colors */
+.role-admin { @apply bg-amber-500/15 text-amber-400 border-amber-500/30; }
+.role-chef { @apply bg-blue-500/15 text-blue-400 border-blue-500/30; }
+.role-enseignant { @apply bg-emerald-500/15 text-emerald-400 border-emerald-500/30; }
+.role-etudiant { @apply bg-violet-500/15 text-violet-400 border-violet-500/30; }
+
+/* Table rows */
+.table-row-hover:hover { background-color: hsl(var(--muted) / 0.5); }
+
+/* Note color classes */
+.note-high { @apply text-emerald-400; }
+.note-mid { @apply text-amber-400; }
+.note-low { @apply text-red-400; }
